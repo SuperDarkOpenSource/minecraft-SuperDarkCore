@@ -199,6 +199,9 @@ public class CommandReflection
             case "Float":
                 result = float.class;
                 break;
+            case "Bool":
+                result = boolean.class;
+                break;
             case "ItemStack":
                 result = ItemStack.class;
                 break;

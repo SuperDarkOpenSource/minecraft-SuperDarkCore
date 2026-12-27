@@ -173,7 +173,7 @@ public class GenericCommandExecutor implements CommandExecutor
         // If there exists a child node with the exact name
         for(Node child : node.children)
         {
-            if(child.path.equals(args[n]))
+            if(child.path.equals(arg) && !child.isArgument())
             {
                 return findNodeFromArgs(args, child, n + 1, arguments);
             }
@@ -182,7 +182,7 @@ public class GenericCommandExecutor implements CommandExecutor
         // Next check if we can convert arg into on of the special paths
         for(Node child : node.children)
         {
-            if(!child.path.startsWith("{") || !child.path.endsWith("}"))
+            if(!child.isArgument())
             {
                 continue;
             }
@@ -254,6 +254,17 @@ public class GenericCommandExecutor implements CommandExecutor
                 }
                 catch (Exception ignored) { }
                 break;
+
+            case "Bool":
+                if("true".equalsIgnoreCase(arg))
+                {
+                    result = Boolean.TRUE;
+                }
+                else if("false".equalsIgnoreCase(arg))
+                {
+                    result = Boolean.FALSE;
+                }
+                break;
         }
 
         return result;
@@ -289,5 +300,10 @@ public class GenericCommandExecutor implements CommandExecutor
         public CommandDelegate delegate = null;
         public CommandPermissionLevel permission = CommandPermissionLevel.ALL;
         public ArrayList<Node> children = new ArrayList<>();
+
+        public boolean isArgument()
+        {
+            return path.startsWith("{") && path.endsWith("}");
+        }
     }
 }

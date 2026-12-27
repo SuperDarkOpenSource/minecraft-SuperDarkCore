@@ -14,6 +14,8 @@ public @interface CommandHandler
 {
     /**
      * The path of this command (using periods). See documentation and examples for more information.
+     * Use {@code {Bool}} for a {@code boolean} argument accepting {@code true} or {@code false}
+     * in any letter case.
      */
     String Path();
 
